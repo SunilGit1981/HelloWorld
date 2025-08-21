@@ -1,0 +1,24 @@
+openapi: 3.0.0
+info:
+  title: System Time API
+  version: 1.0.0
+  description: API to get the current system time in UTC.
+servers:
+  - url: http://127.0.0.1:5000
+paths:
+  /time:
+    get:
+      summary: Get current system time
+      description: Returns the current system time in ISO 8601 format (UTC).
+      responses:
+        '200':
+          description: Successful response with system time
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  system_time:
+                    type: string
+                    format: date-time
+                    example: "2025-08-21T12:34:56.789012+00:00"
